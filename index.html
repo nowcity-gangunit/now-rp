@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Now RP</title>
+  <meta name="claude:search" content="Sito del server FiveM Now RP (Now V4), roleplay italiano. Pagina scura e calda con accenti oro: hero sul porto notturno con ora, stato del server e comando di connessione copiabile, regole di gioco in lista, cinque ruoli con scheda di dettaglio, whitelist in tre passaggi, storia, team, store e link utili.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Now RP: roleplay italiano su FiveM. La tua storia comincia adesso.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-fondo font-sans text-stone-100 antialiased">
+
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-freccia" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-esterno" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-copia" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-fatto" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-chiudi" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-avvia" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  </svg>
+
+  <header class="barra" id="barra">
+    <div class="contenitore flex h-18 items-center gap-4 lg:gap-10">
+      <a href="#home" class="shrink-0" aria-label="Now RP, torna all'inizio"><img src="img/logo.png" alt="Now V4" width="255" height="291" class="h-13 w-auto"></a>
+      <nav class="menu lg:mx-auto" id="menu" aria-label="Principale">
+        <a href="#storia">Storia</a>
+        <a href="#ruoli">Ruoli</a>
+        <a href="#whitelist">Whitelist</a>
+        <a href="#team">Staff</a>
+        <a href="#link-utili">Link utili</a>
+        <a href="#store">Store</a>
+      </nav>
+      <button type="button" class="btn btn-oro ml-auto min-h-11 lg:ml-0" id="apri-gioca">Gioca ora</button>
+      <button type="button" class="grid size-11 shrink-0 place-items-center lg:hidden" id="apri-menu" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg class="icona size-6"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="relative isolate flex min-h-svh flex-col justify-end pt-28">
+      <div class="porto absolute inset-0 -z-20"></div>
+      <div class="absolute inset-0 -z-10 bg-linear-to-r from-black/85 via-black/45 to-transparent max-md:bg-[#0e0b08]/40"></div>
+      <div class="absolute inset-x-0 bottom-0 -z-10 h-2/5 bg-linear-to-t from-fondo to-transparent"></div>
+
+      <div class="contenitore pb-12">
+        <h1 class="max-w-4xl font-titolo font-black leading-none tracking-[-0.04em] text-balance text-white [font-size:clamp(2.75rem,8vw,6rem)]">Benvenuti su <span class="whitespace-nowrap"><span class="text-oro-chiaro">Now</span> RP</span></h1>
+        <p class="mt-6 max-w-xl text-lg text-stone-100 sm:text-xl">Roleplay italiano su FiveM. La tua storia comincia adesso.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-oro" href="https://discord.gg/nowrp" target="_blank" rel="noopener noreferrer">Entra in whitelist</a>
+          <a class="btn btn-bordo" href="https://discord.gg/nowrp" target="_blank" rel="noopener noreferrer">Discord <svg class="icona"><use href="#i-esterno"/></svg></a>
+        </div>
+
+        <dl class="stato">
+          <div><dt>Ora italiana</dt><dd id="ora">--:--:--</dd></div>
+          <div><dt>Server</dt><dd><span class="spia" id="spia"></span><span id="testo-stato">Online</span></dd></div>
+          <div class="min-w-0"><dt>Da incollare in F8</dt>
+            <dd class="flex-wrap"><code class="[overflow-wrap:anywhere]" data-comando>connect fivem.mattiagiordano.it</code>
+              <button type="button" class="copia" data-copia><svg class="icona"><use href="#i-copia"/></svg><span aria-live="polite">Copia</span></button></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="come-si-gioca" class="sezione">
+      <div class="contenitore grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-20">
+        <div>
+          <h2 class="titolo">Come si gioca su Now RP</h2>
+          <p class="mt-5 max-w-sm text-lg text-stone-300">Una città condivisa, dove ogni personaggio conta e le scene si costruiscono insieme.</p>
+        </div>
+        <ol class="righe">
+          <li><span>01</span><h3>Si entra con whitelist</h3><p>Prima di farti entrare vogliamo sapere chi sei e come giochi.</p></li>
+          <li><span>02</span><h3>Script dedicati</h3><p>Lavori, economia e attività sono scritti per questo server.</p></li>
+          <li><span>03</span><h3>Voce di prossimità</h3><p>Ti sente chi ti sta vicino. Come per strada.</p></li>
+          <li><span>04</span><h3>Ascolto costante</h3><p>Gli aggiornamenti partono da quello che chiedono i giocatori.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ruoli" class="sezione pt-0 lg:pt-0">
+      <div class="contenitore">
+        <h2 class="titolo">Scegli il tuo ruolo</h2>
+        <div class="mt-12 grid auto-rows-[19rem] gap-4 sm:grid-cols-2 lg:auto-rows-[17rem] lg:grid-cols-12">
+          <article class="ruolo sm:col-span-2 lg:col-span-7 lg:row-span-2">
+            <img src="img/imprenditore.jpg" alt="Imprenditore in abito scuro accanto a un SUV nero" loading="lazy" style="object-position:58% 0">
+            <span class="genere">RP Civile</span>
+            <div class="corpo">
+              <div><h3><button type="button" data-ruolo="Imprenditore" aria-haspopup="dialog">Imprenditore</button></h3><p>Apri un'attività, assumi, fai girare i soldi.</p></div>
+              <span class="invito" aria-hidden="true">Dettagli <svg class="icona"><use href="#i-freccia"/></svg></span>
+            </div>
+          </article>
+          <article class="ruolo lg:col-span-5">
+            <img src="img/criminale.jpg" alt="Figura mascherata in un vicolo al neon" loading="lazy" style="object-position:48% 0">
+            <span class="genere">RP Illegale</span>
+            <div class="corpo">
+              <div><h3><button type="button" data-ruolo="Criminale" aria-haspopup="dialog">Criminale</button></h3><p>Colpi, traffici e mercato nero. Senza farti vedere.</p></div>
+              <span class="invito" aria-hidden="true">Dettagli <svg class="icona"><use href="#i-freccia"/></svg></span>
+            </div>
+          </article>
+          <article class="ruolo lg:col-span-5">
+            <img src="img/polizia.jpg" alt="Agenti di polizia davanti a una volante" loading="lazy" style="object-position:62% 0">
+            <span class="genere">RP Istituzionale</span>
+            <div class="corpo">
+              <div><h3><button type="button" data-ruolo="Polizia" aria-haspopup="dialog">Polizia</button></h3><p>Pattuglie, indagini e ordine pubblico a Los Santos.</p></div>
+              <span class="invito" aria-hidden="true">Dettagli <svg class="icona"><use href="#i-freccia"/></svg></span>
+            </div>
+          </article>
+          <article class="ruolo lg:col-span-5">
+            <img src="img/gangster.jpg" alt="Tre ragazzi accanto a una muscle car di notte" loading="lazy" style="object-position:52% 0">
+            <span class="genere">RP Quartiere</span>
+            <div class="corpo">
+              <div><h3><button type="button" data-ruolo="Gangster" aria-haspopup="dialog">Gangster</button></h3><p>Un quartiere, dei colori, un nome da difendere.</p></div>
+              <span class="invito" aria-hidden="true">Dettagli <svg class="icona"><use href="#i-freccia"/></svg></span>
+            </div>
+          </article>
+          <article class="ruolo lg:col-span-7">
+            <img src="img/medico.jpg" alt="Due soccorritori davanti all'ospedale, con un'ambulanza" loading="lazy" style="object-position:85% 0">
+            <span class="genere">RP Emergenza</span>
+            <div class="corpo">
+              <div><h3><button type="button" data-ruolo="Medico" aria-haspopup="dialog">Medico</button></h3><p>Arrivi per primo quando va tutto storto.</p></div>
+              <span class="invito" aria-hidden="true">Dettagli <svg class="icona"><use href="#i-freccia"/></svg></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="whitelist" class="sezione pt-0 lg:pt-0">
+      <div class="contenitore">
+        <div class="flex flex-wrap items-end justify-between gap-8">
+          <div>
+            <h2 class="titolo">Entra in whitelist</h2>
+            <p class="mt-5 max-w-md text-lg text-stone-300">Tre passaggi. Lo staff ti segue dal primo messaggio al colloquio.</p>
+          </div>
+          <a class="btn btn-oro" href="https://discord.gg/nowrp" target="_blank" rel="noopener noreferrer">Fai richiesta su Discord <svg class="icona"><use href="#i-esterno"/></svg></a>
+        </div>
+        <ol class="passi mt-14 grid gap-10 md:grid-cols-3">
+          <li><span>01</span><h3>Entra sul Discord</h3><p>Leggi il regolamento e apri un ticket.</p></li>
+          <li><span>02</span><h3>Prepara il personaggio</h3><p>Scrivi un background credibile, con obiettivi chiari. Non serve un romanzo.</p></li>
+          <li><span>03</span><h3>Fai il colloquio orale</h3><p>Una chiacchierata in vocale con lo staff sulle regole RP.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="storia" class="velato border-y border-amber-500/15 py-24 lg:py-36">
+      <div class="contenitore grid gap-10 lg:grid-cols-[4fr_7fr] lg:gap-20">
+        <h2 class="titolo">La storia di Now V4</h2>
+        <div class="max-w-2xl">
+          <p class="font-titolo text-2xl leading-snug font-bold text-white sm:text-3xl">Now V4 è la quarta stagione. Si riparte da zero.</p>
+          <div class="mt-8 space-y-5 text-[1.0625rem] leading-[1.8] text-stone-200">
+            <p>Le prime tre hanno lasciato imprese, alleanze e qualche conto in sospeso. Alla fine della terza potevamo aggiungere un capitolo. Abbiamo preferito ricominciare.</p>
+            <p>Economia nuova, fazioni nuove, stessi quartieri. Nessuno parte in vantaggio.</p>
+            <p>Il resto lo scrive chi entra.</p>
+          </div>
+          <p class="mt-10 font-titolo text-lg font-bold text-oro-chiaro">Lo staff di Now V4</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="team" class="sezione">
+      <div class="contenitore">
+        <h2 class="titolo">Il team di Now V4</h2>
+        <ul class="mt-12 flex flex-wrap gap-x-16 gap-y-8">
+          <li class="flex items-center gap-5">
+            <img src="img/danisavi.png" alt="Avatar di Danisavi" width="192" height="192" loading="lazy" class="avatar">
+            <div><h3 class="font-titolo text-2xl font-extrabold tracking-[-0.02em] text-white">Danisavi</h3><p class="mt-1 font-mono text-sm text-oro-chiaro">Owner</p></div>
+          </li>
+          <li class="flex items-center gap-5">
+            <img src="img/hammerone.png" alt="Avatar di Hammerone" width="192" height="192" loading="lazy" class="avatar">
+            <div><h3 class="font-titolo text-2xl font-extrabold tracking-[-0.02em] text-white">Hammerone</h3><p class="mt-1 font-mono text-sm text-oro-chiaro">Owner</p></div>
+          </li>
+          <li class="flex items-center gap-5">
+            <img src="img/mattia.png" alt="Avatar di Mattia" width="192" height="192" loading="lazy" class="avatar">
+            <div><h3 class="font-titolo text-2xl font-extrabold tracking-[-0.02em] text-white">Mattia</h3><p class="mt-1 font-mono text-sm text-oro-chiaro">Developer</p><p class="text-[.9375rem] text-stone-300">Script e sistemi del server</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sezione pt-0 lg:pt-0">
+      <div class="contenitore grid gap-14 lg:grid-cols-[7fr_5fr] lg:gap-16">
+        <div id="store" class="relative isolate flex min-h-96 flex-col items-start justify-end overflow-hidden rounded-xl p-7 sm:p-10">
+          <div class="porto absolute inset-0 -z-20 [background-position:72%_55%]"></div>
+          <div class="absolute inset-0 -z-10 bg-linear-to-tr from-[#0e0b08]/95 via-[#0e0b08]/55 to-transparent"></div>
+          <h2 class="titolo">Now Store</h2>
+          <p class="mt-3 mb-7 max-w-sm text-lg text-stone-100">Supporta lo sviluppo del server e sblocca estetica e veicoli esclusivi.</p>
+          <a class="btn btn-oro" data-link="store" data-nome="Now Store" href="#">Visita lo Store <svg class="icona"><use href="#i-esterno"/></svg></a>
+        </div>
+        <div id="link-utili" class="self-end">
+          <h2 class="mb-6 font-titolo text-2xl font-extrabold tracking-[-0.02em] text-white">Link utili</h2>
+          <ul class="collegamenti">
+            <li><a href="https://discord.gg/nowrp" target="_blank" rel="noopener noreferrer"><h3>Community Discord Now RP</h3><p>Annunci, eventi, community.</p><svg class="icona"><use href="#i-esterno"/></svg></a></li>
+            <li><a href="https://discord.gg/nowrp" target="_blank" rel="noopener noreferrer"><h3>Supporto &amp; Ticket</h3><p>Problemi in città? Apri un ticket.</p><svg class="icona"><use href="#i-esterno"/></svg></a></li>
+            <li><a href="https://docs.google.com/document/d/1dSvK8Ji4L_3XsQT9pCNalZGi9V6fXwEvdSCc8NHUCFw/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><h3>Regolamento Generale</h3><p>Da leggere prima di entrare.</p><svg class="icona"><use href="#i-esterno"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="velato piede border-t border-amber-500/15">
+    <div class="contenitore flex flex-wrap items-center justify-between gap-x-12 gap-y-6 py-12">
+      <div class="flex items-center gap-4">
+        <img src="img/logo.png" alt="Now V4" width="255" height="291" loading="lazy" class="h-16 w-auto">
+        <p class="text-stone-300">Roleplay italiano su FiveM.</p>
+      </div>
+      <nav aria-label="Link rapidi" class="flex flex-wrap gap-x-8 text-stone-200">
+        <a class="flex min-h-11 items-center hover:text-oro-chiaro" href="#ruoli">Ruoli</a>
+        <a class="flex min-h-11 items-center hover:text-oro-chiaro" href="#whitelist">Whitelist</a>
+        <a class="flex min-h-11 items-center hover:text-oro-chiaro" href="https://discord.gg/nowrp" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="flex min-h-11 items-center hover:text-oro-chiaro" href="https://docs.google.com/document/d/1dSvK8Ji4L_3XsQT9pCNalZGi9V6fXwEvdSCc8NHUCFw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Regolamento</a>
+        <a class="flex min-h-11 items-center hover:text-oro-chiaro" data-link="info" href="#">Info</a>
+        <a class="flex min-h-11 items-center hover:text-oro-chiaro" data-link="contatti" href="#">Contatti</a>
+      </nav>
+    </div>
+    <div class="contenitore flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-white/10 py-6 text-sm text-stone-400">
+      <p>© 2026 Now RP V4 - Tutti i diritti riservati</p>
+      <p>Non affiliato a Rockstar Games, Take-Two o Cfx.re.</p>
+    </div>
+  </footer>
+
+  <dialog class="finestra max-w-lg p-6 sm:p-8" id="finestra-gioca" aria-labelledby="titolo-gioca">
+    <button type="button" class="chiudi" data-chiudi aria-label="Chiudi"><svg class="icona"><use href="#i-chiudi"/></svg></button>
+    <h2 class="titolo pr-12 text-3xl" id="titolo-gioca">Entra in città</h2>
+    <p class="mt-3 text-stone-300">Apri FiveM, premi F8, incolla il comando e dai Invio.</p>
+    <div class="mt-6 mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-black/50 px-4 py-3 font-mono font-medium">
+      <code class="[overflow-wrap:anywhere]" data-comando>connect fivem.mattiagiordano.it</code>
+      <button type="button" class="copia" data-copia><svg class="icona"><use href="#i-copia"/></svg><span aria-live="polite">Copia</span></button>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-2">
+      <a class="btn btn-oro" id="avvia" href="fivem://connect/fivem.mattiagiordano.it"><svg class="icona"><use href="#i-avvia"/></svg>Avvia FiveM</a>
+      <a class="btn btn-bordo" href="https://discord.gg/nowrp" target="_blank" rel="noopener noreferrer">Discord <svg class="icona"><use href="#i-esterno"/></svg></a>
+    </div>
+  </dialog>
+
+  <dialog class="finestra finestra-ruolo max-w-5xl" id="finestra-ruolo" aria-labelledby="titolo-ruolo">
+    <button type="button" class="chiudi" data-chiudi aria-label="Chiudi"><svg class="icona"><use href="#i-chiudi"/></svg></button>
+    <img id="img-ruolo" alt="" class="aspect-16/9 w-full object-cover object-top lg:aspect-auto lg:h-full lg:min-h-128">
+    <div class="p-6 sm:p-8 lg:p-10 lg:pt-12">
+      <span class="font-mono text-[.8125rem] text-oro-chiaro" id="tipo-ruolo"></span>
+      <h2 class="titolo mt-2 text-4xl" id="titolo-ruolo"></h2>
+      <p class="mt-4 leading-relaxed text-stone-200" id="testo-ruolo"></p>
+      <ol class="percorso my-7" id="percorso-ruolo"></ol>
+      <a class="btn btn-oro w-full py-3 text-center whitespace-normal" href="https://discord.gg/nowrp" target="_blank" rel="noopener noreferrer">Inizia questo percorso su Discord <svg class="icona"><use href="#i-esterno"/></svg></a>
+    </div>
+  </dialog>
+
+  <p class="avviso" id="avviso" role="status" popover="manual"></p>
+
+  <script>
+  {
+    const LINK = { store: "", info: "", contatti: "" };
+    const SERVER = { indirizzo: "fivem.mattiagiordano.it", online: true, codiceCfx: "" };
+    const RUOLI = {
+      Imprenditore: {
+        testo: "Parti con poco e un'idea. Un'attività vive delle persone che ci entrano: clienti, dipendenti, concorrenti dall'altro lato della strada.",
+        tappe: [["Apri l'attività", "Scegli il settore e trova il locale."], ["Metti su la squadra", "Assumi altri giocatori e dai a ognuno un compito vero."], ["Allargati", "Accordi, eventi, peso nelle scelte della città."]]
+      },
+      Criminale: {
+        testo: "Niente insegne, niente firme. Qui un'informazione vale più di una pistola e la reputazione si costruisce senza farsi vedere.",
+        tappe: [["Fatti un nome", "Piccoli incarichi e contatti giusti."], ["Prepara il colpo", "Squadra, sopralluogo, via di fuga."], ["Tieni il mercato", "Traffici e fornitori, senza lasciare tracce."]]
+      },
+      Polizia: {
+        testo: "La divisa si sceglie ogni giorno. Tra pattuglie notturne e indagini che durano settimane, il tuo lavoro dà ritmo alla città.",
+        tappe: [["Accademia", "Procedure, radio, gestione delle scene."], ["Pattuglia", "Rispondi alle chiamate e impara i quartieri."], ["Indagini", "Prove, piste e carriera nel dipartimento."]]
+      },
+      Gangster: {
+        testo: "Il quartiere è casa, la gang è famiglia. Il rispetto non si compra: lo prendi restando quando gli altri se ne vanno.",
+        tappe: [["Fatti accettare", "Frequenta il quartiere e guadagnati i colori."], ["Difendi la zona", "Tieni le tue strade e tratta con chi vuole entrarci."], ["Comanda", "Alleanze, guerre e conseguenze sono tue."]]
+      },
+      Medico: {
+        testo: "Quando la città brucia, tu ci corri dentro. Sei neutrale e vedi quello che gli altri nascondono.",
+        tappe: [["Formazione", "Primo soccorso, radio e protocolli."], ["Emergenza", "Interventi sul campo, decisioni in fretta."], ["Specialità", "Cresci in reparto e forma i nuovi."]]
+      }
+    };
+
+    const $ = id => document.getElementById(id);
+    const crea = (tag, testo, classe = "") => Object.assign(document.createElement(tag), { textContent: testo, className: classe });
+    const fermo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const barra = $("barra");
+    const scorri = () => barra.classList.toggle("giu", scrollY > 24);
+    scorri();
+    addEventListener("scroll", scorri, { passive: true });
+
+    const formato = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const batti = () => { $("ora").textContent = formato.format(new Date()); };
+    batti();
+    setInterval(batti, 1000);
+
+    const avviso = $("avviso");
+    let timerAvviso;
+    const avvisa = testo => {
+      avviso.textContent = testo;
+      if (avviso.matches(":popover-open")) avviso.hidePopover();
+      avviso.showPopover();
+      clearTimeout(timerAvviso);
+      timerAvviso = setTimeout(() => avviso.hidePopover(), 2500);
+    };
+    document.querySelectorAll("[data-link]").forEach(a => {
+      const url = LINK[a.dataset.link];
+      if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer"; return; }
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        avvisa(`${a.dataset.nome || a.textContent.trim()}: disponibile a breve`);
+      });
+    });
+
+    const comando = `connect ${SERVER.indirizzo}`;
+    document.querySelectorAll("[data-comando]").forEach(c => { c.textContent = comando; });
+    $("avvia").href = `fivem://connect/${SERVER.indirizzo}`;
+    document.querySelectorAll("[data-copia]").forEach(b => {
+      const stato = (icona, testo, fatto) => {
+        b.querySelector("use").setAttribute("href", icona);
+        b.querySelector("span").textContent = testo;
+        b.classList.toggle("fatto", fatto);
+      };
+      let timer;
+      b.addEventListener("click", async () => {
+        let ok = false;
+        try { await navigator.clipboard.writeText(comando); ok = true; }
+        catch {
+          const s = getSelection();
+          s.selectAllChildren(b.parentElement.querySelector("[data-comando]"));
+          try { ok = document.execCommand("copy"); } catch {}
+          if (ok) s.removeAllRanges();
+        }
+        stato(ok ? "#i-fatto" : "#i-copia", ok ? "Copiato" : "Premi Ctrl+C", ok);
+        if (ok) avvisa("Comando copiato: incollalo in F8");
+        clearTimeout(timer);
+        timer = setTimeout(() => stato("#i-copia", "Copia", false), 2200);
+      });
+    });
+
+    const mostraStato = (online, dettaglio = "") => {
+      $("spia").classList.toggle("spenta", !online);
+      $("testo-stato").textContent = (online ? "Online" : "Offline") + dettaglio;
+    };
+    mostraStato(SERVER.online);
+    if (SERVER.codiceCfx) {
+      const aggiorna = async () => {
+        if (document.hidden) return;
+        try {
+          const r = await fetch(`https://servers-frontend.fivem.net/api/servers/single/${encodeURIComponent(SERVER.codiceCfx)}`);
+          if (r.status === 404) return mostraStato(false);
+          if (!r.ok) return;
+          const { Data } = await r.json();
+          mostraStato(true, ` · ${Number(Data.clients) || 0}/${Number(Data.sv_maxclients) || "?"}`);
+        } catch {}
+      };
+      aggiorna();
+      setInterval(aggiorna, 30000);
+    }
+
+    const menu = $("menu"), apriMenu = $("apri-menu");
+    const mostraMenu = aperto => {
+      menu.classList.toggle("aperto", aperto);
+      barra.classList.toggle("giu", aperto || scrollY > 24);
+      apriMenu.setAttribute("aria-expanded", aperto);
+    };
+    apriMenu.addEventListener("click", () => mostraMenu(!menu.classList.contains("aperto")));
+    menu.addEventListener("click", e => { if (e.target.closest("a")) mostraMenu(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") mostraMenu(false); });
+
+    const chiudi = d => {
+      if (fermo || d.classList.contains("chiude")) return d.close();
+      d.classList.add("chiude");
+      d.addEventListener("animationend", () => { d.classList.remove("chiude"); d.close(); }, { once: true });
+    };
+    document.querySelectorAll("dialog").forEach(d => {
+      d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-chiudi]")) chiudi(d); });
+      d.addEventListener("cancel", e => { e.preventDefault(); chiudi(d); });
+    });
+    $("apri-gioca").addEventListener("click", () => { mostraMenu(false); $("finestra-gioca").showModal(); });
+
+    document.querySelectorAll("[data-ruolo]").forEach(b => b.addEventListener("click", () => {
+      const nome = b.dataset.ruolo, ruolo = RUOLI[nome], scheda = b.closest(".ruolo");
+      const foto = scheda.querySelector("img");
+      Object.assign($("img-ruolo"), { src: foto.src, alt: foto.alt });
+      $("img-ruolo").style.objectPosition = foto.style.objectPosition;
+      $("tipo-ruolo").textContent = scheda.querySelector(".genere").textContent;
+      $("titolo-ruolo").textContent = nome;
+      $("testo-ruolo").textContent = ruolo.testo;
+      $("percorso-ruolo").replaceChildren(...ruolo.tappe.map(([titolo, testo], i) => {
+        const li = crea("li", ""), corpo = crea("div", "");
+        corpo.append(crea("strong", titolo, "block font-semibold text-white"), crea("span", testo, "text-[.9375rem] text-stone-300"));
+        li.append(crea("span", `0${i + 1}`, "pt-1 font-mono text-[.8125rem] text-oro-chiaro"), corpo);
+        return li;
+      }));
+      $("finestra-ruolo").showModal();
+      $("finestra-ruolo").scrollTop = 0;
+    }));
+  }
+  </script>
+</body>
+</html>

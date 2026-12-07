@@ -1,0 +1,124 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+@theme {
+  --color-fondo: #0e0b08;
+  --color-sup: #16120e;
+  --color-oro: #f59e0b;
+  --color-oro-chiaro: #fbbf24;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-titolo: "Montserrat", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+@font-face { font-family: Montserrat; font-weight: 100 900; font-display: swap; src: url(../fonts/montserrat.woff) format("woff"); }
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(../fonts/inter-regular.woff) format("woff"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(../fonts/inter-semibold.woff) format("woff"); }
+
+:root { --img-porto: url(../img/bg-hero.jpg); }
+
+@layer base {
+  html { background: var(--color-fondo); scroll-behavior: smooth; scroll-padding-top: 5.5rem; color-scheme: dark; }
+  html:has(dialog[open]) { overflow: hidden; }
+  main {
+    background:
+      radial-gradient(circle 52rem at 100% 22%, rgb(245 158 11 / .11), transparent 70%),
+      radial-gradient(circle 46rem at 0% 48%, rgb(217 119 6 / .10), transparent 70%),
+      radial-gradient(circle 50rem at 92% 88%, rgb(245 158 11 / .10), transparent 70%);
+  }
+  :focus-visible { outline: 2px solid var(--color-oro-chiaro); outline-offset: 3px; }
+  button { cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+}
+
+@layer components {
+  .contenitore { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .sezione { @apply py-24 lg:py-32; }
+  .titolo { @apply font-titolo leading-[1.06] font-extrabold tracking-[-0.03em] text-balance text-white; font-size: clamp(2rem, 4.4vw, 3.5rem); }
+  .icona { @apply size-5 shrink-0 fill-none stroke-current; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .porto { background: var(--img-porto) 62% 50% / cover no-repeat; }
+
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 font-semibold whitespace-nowrap transition-all duration-200 active:scale-[0.98]; }
+  .btn-oro { @apply bg-oro text-black shadow-[0_0_24px_rgba(245,158,11,0.22)] hover:bg-oro-chiaro; }
+  .btn-bordo { @apply border border-white/30 text-white hover:border-white hover:bg-white/10; }
+
+  .barra { @apply fixed inset-x-0 top-0 z-30 border-b border-transparent transition-colors duration-300; }
+  .barra.giu { @apply border-white/10 bg-fondo/80 backdrop-blur-lg; }
+  .menu { @apply hidden gap-8 text-[.9375rem] font-medium text-stone-200 lg:flex; }
+  .menu a { @apply flex min-h-11 items-center transition-colors hover:text-oro-chiaro; }
+  .menu.aperto { @apply absolute inset-x-0 top-full flex flex-col gap-0 border-b border-white/10 bg-fondo px-5 pb-3 sm:px-8; }
+  .menu.aperto a { @apply min-h-12 border-t border-white/8; }
+
+  .stato { @apply mt-14 flex flex-wrap gap-x-14 gap-y-5 border-t border-white/20 pt-6; }
+  .stato dt { @apply text-sm text-stone-300; }
+  .stato dd { @apply mt-1 flex items-center gap-3 font-mono text-lg font-medium text-white tabular-nums; }
+  .spia { @apply size-2.5 rounded-full bg-emerald-400; }
+  .spia.spenta { @apply bg-stone-500; }
+  .copia { @apply inline-flex min-h-10 items-center gap-2 rounded-md border border-white/25 px-3 font-mono text-[.8125rem] font-medium text-stone-100 transition-colors duration-200 hover:border-oro-chiaro hover:text-oro-chiaro; }
+  .copia.fatto { @apply border-emerald-400 bg-emerald-400/10 text-emerald-400; }
+  .copia .icona { @apply size-4; }
+
+  .righe li { @apply grid grid-cols-[2.5rem_1fr] gap-x-4 gap-y-1 border-t border-white/10 py-6 last:border-b sm:grid-cols-[3.5rem_15rem_1fr] sm:gap-x-6; }
+  .righe span { @apply pt-1 font-mono text-[.8125rem] text-oro-chiaro; }
+  .righe h3 { @apply font-titolo text-lg font-bold text-white; }
+  .righe p { @apply col-start-2 text-stone-300 sm:col-start-auto; }
+
+  .ruolo { @apply relative isolate flex flex-col justify-end overflow-hidden rounded-xl bg-sup; }
+  .ruolo img { @apply absolute inset-0 -z-20 size-full object-cover object-top transition-transform duration-500; }
+  .ruolo::after { content: ""; @apply absolute inset-0 -z-10 rounded-[inherit] transition-shadow duration-300; background: linear-gradient(to top, rgb(14 11 8 / .97), rgb(14 11 8 / .8) 24%, rgb(14 11 8 / .15) 55%, rgb(14 11 8 / 0) 72%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1); }
+  .ruolo:hover::after, .ruolo:has(:focus-visible)::after { box-shadow: inset 0 0 0 1px rgb(251 191 36 / .7); }
+  .ruolo:has(:focus-visible) { @apply outline-2 outline-offset-3 outline-oro-chiaro; }
+  .ruolo:hover img { @apply scale-[1.03]; }
+  .ruolo .genere { @apply absolute top-4 left-4 rounded bg-black/60 px-2 py-1 font-mono text-xs text-stone-100; }
+  .ruolo .corpo { @apply flex items-end justify-between gap-6 p-5 lg:p-6; }
+  .ruolo h3 { @apply font-titolo text-2xl font-extrabold tracking-[-0.02em] text-white; }
+  .ruolo h3 button { @apply outline-none; }
+  .ruolo h3 button::after { content: ""; @apply absolute inset-0; }
+  .ruolo p { @apply mt-1 text-[.9375rem] text-stone-200; }
+  .ruolo .invito { @apply flex shrink-0 items-center gap-2 pb-0.5 text-sm font-semibold text-oro-chiaro transition duration-200; }
+  .ruolo .invito .icona { @apply size-4; }
+  @media (hover: hover) {
+    .ruolo .invito { @apply -translate-x-1 opacity-0; }
+    .ruolo:hover .invito, .ruolo:has(:focus-visible) .invito { @apply translate-x-0 opacity-100; }
+  }
+
+  .passi li { @apply relative border-t border-white/15 pt-6; }
+  .passi li::before { content: ""; @apply absolute -top-px left-0 h-px w-12 bg-oro-chiaro; }
+  .passi span { @apply font-mono text-[.8125rem] text-oro-chiaro; }
+  .passi h3 { @apply mt-4 font-titolo text-xl font-bold text-white; }
+  .passi p { @apply mt-2 max-w-xs text-stone-300; }
+
+  .velato { @apply relative isolate overflow-hidden; }
+  .velato::before { content: ""; @apply absolute inset-0 -z-20; background: var(--img-porto) 60% 45% / cover no-repeat; }
+  .velato::after { content: ""; @apply absolute inset-0 -z-10; background: linear-gradient(100deg, rgb(14 11 8 / .96) 0%, rgb(14 11 8 / .84) 50%, rgb(46 26 4 / .66) 100%); }
+  .piede::after { background: linear-gradient(to bottom, var(--color-fondo), rgb(14 11 8 / .86) 45%, rgb(30 18 4 / .74)); }
+
+  .avatar { @apply grid size-22 shrink-0 place-items-center rounded-2xl bg-sup object-cover font-titolo text-3xl font-extrabold text-oro-chiaro; }
+
+  .collegamenti a { @apply grid grid-cols-[1fr_auto] items-center gap-x-6 border-t border-white/10 py-5 transition-colors duration-200; }
+  .collegamenti li:last-child a { @apply border-b; }
+  .collegamenti h3 { @apply font-titolo font-bold text-white transition-colors duration-200; }
+  .collegamenti p { @apply col-start-1 text-[.9375rem] text-stone-300; }
+  .collegamenti .icona { @apply col-start-2 row-span-2 row-start-1 text-stone-400 transition duration-200; }
+  .collegamenti a:hover h3, .collegamenti a:hover .icona { @apply text-oro-chiaro; }
+  .collegamenti a:hover .icona { @apply translate-x-0.5 -translate-y-0.5; }
+
+  .finestra { @apply m-auto max-h-[calc(100svh-2rem)] w-[calc(100%-2rem)] overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-sup text-white shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)]; }
+  .finestra::backdrop { @apply bg-black/75; }
+  .finestra[open] { animation: apre .25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .finestra[open]::backdrop { animation: velo .2s ease-out; }
+  .finestra.chiude { animation: chiude .15s ease-in forwards; }
+  .finestra.chiude::backdrop { animation: velo .15s ease-in reverse forwards; }
+  .chiudi { @apply absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-md bg-black/60 transition-colors hover:bg-black; }
+  .finestra-ruolo[open] { @apply lg:grid lg:grid-cols-[5fr_6fr]; }
+  .percorso li { @apply grid grid-cols-[2.25rem_1fr] gap-x-3 border-t border-white/10 py-3.5 last:border-b; }
+  .avviso { @apply fixed inset-x-4 top-auto bottom-6 mx-auto w-fit rounded-lg border border-white/20 bg-sup px-4 py-3 text-[.9375rem] font-medium text-white; }
+}
+
+@keyframes apre { from { opacity: 0; transform: translateY(.75rem); } }
+@keyframes chiude { to { opacity: 0; transform: translateY(.5rem); } }
+@keyframes velo { from { opacity: 0; } }
